@@ -62,18 +62,57 @@
 ### Задание 1. Установка MicroK8S
 
 1. Установить MicroK8S на локальную машину или на удалённую виртуальную машину.
+```bash
+sudo snap install microk8s --classic
+sudo usermod -a -G microk8s $USER
+sudo chown -f -R $USER ~/.kube
+newgrp microk8s
+microk8s status --wait-ready
+```
 ![Задание 1](img/3.png)
 2. Установить dashboard.
+```bash
+microk8s enable dashboard
+```
 ![Задание 1](img/4.png)
+
 3. Сгенерировать сертификат для подключения к внешнему ip-адресу.
+```bash
+#Внешний IP: 77.222.115.180.
+#В файл /var/snap/microk8s/current/certs/csr.conf.template в секцию [ alt_names ] добавлена строка:
+IP.3 = 77.222.115.180
+#Сертификаты обновлены:
+sudo microk8s refresh-certs --cert front-proxy-client.crt
+sudo microk8s refresh-certs --cert server.crt
+#Проверка SAN:
+sudo openssl x509 -in /var/snap/microk8s/current/certs/server.crt -noout -ext subjectAltName
+#В списке SAN присутствует IP Address:77.222.115.180
+
+```
 ![Задание 1](img/1.png)
 
 ------
 
 ### Задание 2. Установка и настройка локального kubectl
 1. Установить на локальную машину kubectl.
+```bash
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+chmod +x ./kubectl
+sudo mv ./kubectl /usr/local/bin/kubectl
+
+```
 2. Настроить локально подключение к кластеру.
+```bash
+microk8s config > ~/.kube/config
+kubectl get nodes
+```
 3. Подключиться к дашборду с помощью port-forward.
+```bash
+#Проброс порта:
+kubectl port-forward -n kubernetes-dashboard service/kubernetes-dashboard-kong-proxy 10443:443
+#Создание токена:
+kubectl create token default -n kubernetes-dashboard
+```
 ![Задание 2](img/5.png)
 ------
 
