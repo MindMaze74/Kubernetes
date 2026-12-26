@@ -1,0 +1,61 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: local-pv
+spec:
+  capacity:
+    storage: 1Gi
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  hostPath:
+    path: /var/snap/microk8s/common/pv-data
+    type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: local-pvc
+spec:
+  volumeName: local-pv
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 500Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: data-exchange-pvc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: data-exchange-pvc
+  template:
+    metadata:
+      labels:
+        app: data-exchange-pvc
+    spec:
+      containers:
+        - name: busybox
+          image: busybox:1.36
+          command: ["/bin/sh", "-c"]
+          args: ["while true; do date >> /mnt/data.txt; sleep 5; done"]
+          volumeMounts:
+            - name: pvc-storage
+              mountPath: /mnt
+        - name: multitool
+          image: wbitt/network-multitool:latest
+          command: ["/bin/sh", "-c"]
+          args: ["tail -f /mnt/data.txt"]
+          volumeMounts:
+            - name: pvc-storage
+              mountPath: /mnt
+      volumes:
+        - name: pvc-storage
+          persistentVolumeClaim:
+            claimName: local-pvc
