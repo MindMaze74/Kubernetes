@@ -16,18 +16,27 @@
 
 ### Инструменты и дополнительные материалы, которые пригодятся для выполнения задания
 
-Описание Pod(https://kubernetes.io/docs/concepts/workloads/pods/) и примеры манифестов.
-Описание Service(https://kubernetes.io/docs/concepts/services-networking/service/).
+1. Описание [Pod](https://kubernetes.io/docs/concepts/workloads/pods/) и примеры манифестов.
+2. Описание [Service](https://kubernetes.io/docs/concepts/services-networking/service/).
 
 ------
 
+### Файлы манифестов
 
+1. [zd1-pod.yaml](./manifests/zd1-pod.yaml) — манифест Pod `hello-world`
+2. [zd2-1-pod.yaml](./manifests/zd2-1-pod.yaml) — манифест Pod `netology-web`
+3. [zd2-2-svc.yaml](./manifests/zd2-2-svc.yaml) — манифест Service `netology-svc`
+
+------Kv
 
 ### Задание 1. Создать Pod с именем hello-world
 
 1. Создать манифест (yaml-конфигурацию) Pod.
 2. Использовать image - gcr.io/kubernetes-e2e-test-images/echoserver:2.2.
 3. Подключиться локально к Pod с помощью kubectl port-forward и вывести значение (curl или в браузере).
+![Задание 1](img/1.png)
+![Задание 1](img/2.png)
+![Задание 1](img/3.png)
 
 ------
 
@@ -37,6 +46,9 @@
 2. Использовать image — gcr.io/kubernetes-e2e-test-images/echoserver:2.2.
 3. Создать Service с именем netology-svc и подключить к netology-web.
 4. Подключиться локально к Service с помощью kubectl port-forward и вывести значение (curl или в браузере).
+![Задание 2](img/1.png)
+![Задание 2](img/4.png)
+![Задание 2](img/5.png)
 
 ------
 
