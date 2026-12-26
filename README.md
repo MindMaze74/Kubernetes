@@ -27,7 +27,7 @@
 2. [zd2-1-pod.yaml](./manifests/zd2-1-pod.yaml) — манифест Pod `netology-web`
 3. [zd2-2-svc.yaml](./manifests/zd2-2-svc.yaml) — манифест Service `netology-svc`
 
-------Kv
+------
 
 ### Задание 1. Создать Pod с именем hello-world
 
