@@ -100,7 +100,6 @@ openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
 Манифесты:
 - [secret-tls.yaml](./manifests/secret-tls.yaml)
 - [ingress-tls.yaml](./manifests/ingress-tls.yaml)
-
 ```bash
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
   -keyout certs/tls.key -out certs/tls.crt -subj "/CN=myapp.example.com"
@@ -142,6 +141,24 @@ openssl x509 -req -in developer.csr -CA {CA серт вашего кластер
   - `rolebinding-developer.yaml`
 - Команды генерации сертификатов
 - Скриншот проверки прав (`kubectl get pods --as=developer`)
+Манифесты:
+- [role-pod-reader.yaml](./manifests/role-pod-reader.yaml)
+- [rolebinding-developer.yaml](./manifests/rolebinding-developer.yaml)
+
+```bash
+openssl genrsa -out certs/developer.key 2048
+openssl req -new -key certs/developer.key -out certs/developer.csr -subj "/CN=developer"
+sudo openssl x509 -req -in certs/developer.csr \
+  -CA /var/snap/microk8s/current/certs/ca.crt \
+  -CAkey /var/snap/microk8s/current/certs/ca.key \
+  -CAcreateserial -out certs/developer.crt -days 365
+```
+
+```bash
+kubectl --context=developer-context get pods
+kubectl --context=developer-context get secrets
+```
+![Задание 3](img/3.png)
 
 ---
 ## Шаблоны манифестов с учебными комментариями
@@ -225,24 +242,6 @@ rules:
     - describe # Просмотр деталей
 # ДОПОЛНИТЕЛЬНО: Можно добавить больше правил для других ресурсов
 ```
-Манифесты:
-- [role-pod-reader.yaml](./manifests/role-pod-reader.yaml)
-- [rolebinding-developer.yaml](./manifests/rolebinding-developer.yaml)
-
-```bash
-openssl genrsa -out certs/developer.key 2048
-openssl req -new -key certs/developer.key -out certs/developer.csr -subj "/CN=developer"
-sudo openssl x509 -req -in certs/developer.csr \
-  -CA /var/snap/microk8s/current/certs/ca.crt \
-  -CAkey /var/snap/microk8s/current/certs/ca.key \
-  -CAcreateserial -out certs/developer.crt -days 365
-```
-
-```bash
-kubectl --context=developer-context get pods
-kubectl --context=developer-context get secrets
-```
-![Задание 3](img/3.png)
 
 ---
 
