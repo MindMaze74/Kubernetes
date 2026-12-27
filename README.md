@@ -96,9 +96,11 @@ openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
   - `secret-tls.yaml`
   - `ingress-tls.yaml`
 - Скриншот вывода `curl -k`
+
 Манифесты:
 - [secret-tls.yaml](./manifests/secret-tls.yaml)
 - [ingress-tls.yaml](./manifests/ingress-tls.yaml)
+
 ```bash
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
   -keyout certs/tls.key -out certs/tls.crt -subj "/CN=myapp.example.com"
@@ -223,7 +225,7 @@ rules:
     - describe # Просмотр деталей
 # ДОПОЛНИТЕЛЬНО: Можно добавить больше правил для других ресурсов
 ```
-
+Манифесты:
 - [role-pod-reader.yaml](./manifests/role-pod-reader.yaml)
 - [rolebinding-developer.yaml](./manifests/rolebinding-developer.yaml)
 
