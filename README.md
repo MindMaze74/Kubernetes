@@ -80,9 +80,9 @@ docker ps --filter name=k8s-ha
 kubectl cluster-info
 kubectl -n kube-system get cm kubeadm-config -o yaml | grep -i controlPlaneEndpoint
 ```
-[Задание 2](img/5.png)
+![Задание 2](img/5.png)
 
-[Задание 2](img/6.png)
+![Задание 2](img/6.png)
 
 ### Правила приёма работы
 
